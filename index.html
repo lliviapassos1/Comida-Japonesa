@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sakura Express | Delivery Japonês</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+  <a class="logo" href="#" onclick="showPage('inicio')">
+    <span class="logo-icon">桜</span>
+    <span>Sakura <b>Express</b><small>DELIVERY JAPONÊS</small></span>
+  </a>
+
+  <div class="busca">
+    <span>⌕</span>
+    <input id="search" type="search" placeholder="O que você deseja hoje?">
+  </div>
+
+  <div class="top-actions">
+    <button onclick="showPage('favoritos')">♡ <span>Favoritos</span></button>
+    <button onclick="showPage('pedidos')">▤ <span>Pedidos</span></button>
+    <button class="cart-top" onclick="openCart()">🛒 <span>Carrinho</span><b id="cartCount">0</b></button>
+    <button onclick="showPage('perfil')">●</button>
+  </div>
+</header>
+
+<main>
+  <section id="inicio" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">一番おいしい • TRADIÇÃO JAPONESA</span>
+        <h1>O sabor do Japão<br>para sua porta em<br><em>30 minutos.</em></h1>
+        <p>Uma experiência única, com ingredientes frescos e o verdadeiro sabor da culinária japonesa.</p>
+        <button class="btn-primary" onclick="document.getElementById('cardapio').scrollIntoView({behavior:'smooth'})">Pedir agora <span>→</span></button>
+        <span class="hero-note">★ 4,9/5 • Mais de 2.000 avaliações</span>
+      </div>
+      <div class="hero-stamp">新鮮<br><small>FRESCO</small></div>
+    </div>
+
+    <div class="benefits">
+      <div><span>🚴</span><section><b>Entrega rápida</b><small>Receba em até 40 min</small></section></div>
+      <div><span>🍣</span><section><b>Ingredientes frescos</b><small>Qualidade todos os dias</small></section></div>
+      <div><span>♡</span><section><b>Feito com carinho</b><small>O melhor da culinária japonesa</small></section></div>
+      <div><span>♧</span><section><b>Pagamento seguro</b><small>Várias formas de pagamento</small></section></div>
+    </div>
+
+    <section class="menu-section" id="cardapio">
+      <div class="section-heading">
+        <div><span class="eyebrow red">NOSSO CARDÁPIO</span><h2>Escolha seu favorito</h2><p>Preparado na hora, especialmente para você.</p></div>
+        <span class="open-label">● Aberto agora</span>
+      </div>
+
+      <div class="categories" id="categories">
+        <button class="category active" data-category="Todos">🍱 <span>Todos</span></button>
+        <button class="category" data-category="Sushi">🍣 <span>Sushi</span></button>
+        <button class="category" data-category="Temaki">🍙 <span>Temaki</span></button>
+        <button class="category" data-category="Combos">🥢 <span>Combos</span></button>
+        <button class="category" data-category="Quentes">🍜 <span>Pratos quentes</span></button>
+        <button class="category" data-category="Bebidas">🥤 <span>Bebidas</span></button>
+        <button class="category" data-category="Sobremesas">🍡 <span>Sobremesas</span></button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="promo">
+      <div><span class="eyebrow">UMA SURPRESA PARA VOCÊ</span><h2>Seu primeiro pedido<br>com <em>10% OFF!</em></h2><p>Use o cupom SAKURA10 na finalização.</p></div>
+      <span class="promo-flower">✿</span>
+    </section>
+
+    <section class="reviews">
+      <div class="section-heading"><div><span class="eyebrow red">QUEM EXPERIMENTA, AMA</span><h2>O que dizem nossos clientes</h2></div></div>
+      <div class="review-grid">
+        <article><span>★★★★★</span><p>“Tudo muito fresquinho e chegou super rápido. Amei!”</p><b>Mariana C.</b></article>
+        <article><span>★★★★★</span><p>“O melhor combo japonês que já pedi. Virei cliente!”</p><b>Lucas M.</b></article>
+        <article><span>★★★★★</span><p>“Embalagem linda, comida maravilhosa e atendimento ótimo.”</p><b>Beatriz L.</b></article>
+      </div>
+    </section>
+  </section>
+
+  <section id="favoritos" class="page">
+    <div class="page-title"><span class="eyebrow red">SEUS PREFERIDOS</span><h1>Meus favoritos ♡</h1><p>Aqui ficam os pratos que você guardou.</p></div>
+    <div class="product-grid" id="favoritesGrid"></div>
+  </section>
+
+  <section id="pedidos" class="page">
+    <div class="page-title"><span class="eyebrow red">ACOMPANHE SEU PEDIDO</span><h1>Meus pedidos</h1><p>Veja o histórico e acompanhe suas entregas.</p></div>
+    <div id="ordersList"></div>
+  </section>
+
+  <section id="ajuda" class="page">
+    <div class="page-title"><span class="eyebrow red">ESTAMOS AQUI POR VOCÊ</span><h1>Central de ajuda</h1><p>Como podemos ajudar?</p></div>
+    <div class="help-layout">
+      <div class="help-card"><span>💬</span><h3>Fale com a gente</h3><p>Envie sua dúvida para nossa equipe.</p><button class="btn-primary" onclick="openChat()">Iniciar conversa</button></div>
+      <div class="help-card"><span>📦</span><h3>Meu pedido</h3><p>Consulte o andamento do seu pedido.</p><button class="btn-outline" onclick="showPage('pedidos')">Ver pedidos</button></div>
+      <div class="help-card"><span>❓</span><h3>Perguntas frequentes</h3><details><summary>Qual o prazo de entrega?</summary><p>O prazo estimado é de 30 a 40 minutos.</p></details><details><summary>Quais formas de pagamento?</summary><p>Pix, cartão e dinheiro (demonstração).</p></details><details><summary>Como acompanhar meu pedido?</summary><p>Acesse a página Meus pedidos.</p></details></div>
+    </div>
+  </section>
+
+  <section id="perfil" class="page">
+    <div class="page-title"><span class="eyebrow red">SUA CONTA</span><h1>Meu perfil</h1><p>Seus dados e informações pessoais.</p></div>
+    <form class="profile-card" id="profileForm">
+      <div class="avatar">♡</div>
+      <label>Nome completo<input id="profileName" placeholder="Seu nome"></label>
+      <label>E-mail<input id="profileEmail" type="email" placeholder="seuemail@email.com"></label>
+      <label>Telefone<input id="profilePhone" placeholder="(15) 99999-9999"></label>
+      <label>Endereço de entrega<input id="profileAddress" placeholder="Rua, número, bairro"></label>
+      <button class="btn-primary">Salvar informações</button>
+      <p id="profileMessage"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-logo">桜 Sakura Express</div>
+  <p>O melhor da culinária japonesa pertinho de você.</p>
+  <div class="footer-links">
+    <button onclick="showPage('inicio')">Início</button>
+    <button onclick="showPage('pedidos')">Meus pedidos</button>
+    <button onclick="showPage('ajuda')">Ajuda</button>
+    <button onclick="showPage('perfil')">Meu perfil</button>
+  </div>
+  <small>© 2026 Sakura Express • Feito com ♡</small>
+</footer>
+
+<button class="floating-cart" onclick="openCart()">🛒 <span id="floatingCount">0</span></button>
+<button class="chat-button" onclick="openChat()">☏</button>
+
+<div class="overlay" id="overlay" onclick="closePanels()"></div>
+
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="drawer-head"><div><span class="eyebrow red">SEU PEDIDO</span><h2>Meu carrinho</h2></div><button class="close" onclick="closePanels()">×</button></div>
+  <div id="cartItems"></div>
+  <div class="cart-bottom">
+    <label class="coupon-label">Cupom de desconto</label>
+    <div class="coupon"><input id="couponInput" placeholder="Digite seu cupom"><button onclick="applyCoupon()">Aplicar</button></div>
+    <p id="couponMessage"></p>
+    <div class="total-line"><span>Subtotal</span><b id="subtotal">R$ 0,00</b></div>
+    <div class="total-line"><span>Entrega</span><b id="delivery">R$ 5,00</b></div>
+    <div class="total-line"><span>Desconto</span><b id="discount">R$ 0,00</b></div>
+    <div class="total-line grand"><span>Total</span><b id="total">R$ 5,00</b></div>
+    <button class="btn-primary full" onclick="openCheckout()">Continuar para pagamento →</button>
+  </div>
+</aside>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-head"><h2>Finalizar pedido</h2><button class="close" onclick="closePanels()">×</button></div>
+  <form id="checkoutForm">
+    <label>Nome completo<input id="customerName" required placeholder="Seu nome"></label>
+    <label>Endereço de entrega<input id="customerAddress" required placeholder="Rua, número, bairro"></label>
+    <label>Complemento (opcional)<input id="customerExtra" placeholder="Apartamento, referência..."></label>
+    <label>Forma de pagamento
+      <select id="payment" required>
+        <option value="">Selecione</option>
+        <option>Pix</option><option>Cartão de crédito</option><option>Cartão de débito</option><option>Dinheiro</option>
+      </select>
+    </label>
+    <label>Observações <textarea id="notes" placeholder="Alguma observação para o restaurante?"></textarea></label>
+    <div class="checkout-total"><span>Total do pedido</span><b id="checkoutTotal">R$ 0,00</b></div>
+    <button class="btn-primary full">Confirmar pedido</button>
+  </form>
+</div>
+
+<div class="modal" id="pixModal">
+  <div class="modal-head"><h2>Pagamento via Pix</h2><button class="close" onclick="closePanels()">×</button></div>
+  <div class="pix-content"><div class="fake-qr">▦<br>▦ ▦<br>▦</div><h3>Escaneie o QR Code</h3><p>Esta é uma simulação de pagamento para demonstração.</p><div class="pix-code">sakura-express-pix-demo</div><button class="btn-primary full" onclick="finishOrder()">Já realizei o pagamento</button></div>
+</div>
+
+<div class="modal" id="successModal">
+  <div class="success-content"><div class="success-icon">✓</div><h2>Pedido realizado!</h2><p>Seu pedido foi registrado com sucesso. Acompanhe o andamento na página Meus pedidos.</p><button class="btn-primary full" onclick="closePanels();showPage('pedidos')">Acompanhar pedido</button></div>
+</div>
+
+<div class="modal" id="chatModal">
+  <div class="modal-head"><h2>Atendimento Sakura</h2><button class="close" onclick="closePanels()">×</button></div>
+  <div class="chat-content"><div class="chat-bubble">Olá! 🌸 Seja bem-vindo ao Sakura Express. Como podemos ajudar?</div><div id="chatMessages"></div><form id="chatForm"><input id="chatInput" placeholder="Digite sua mensagem..." required><button class="btn-primary">Enviar</button></form></div>
+</div>
+
+<div class="modal" id="productModal">
+  <div class="modal-head"><h2 id="productModalTitle">Detalhes do prato</h2><button class="close" onclick="closePanels()">×</button></div>
+  <div id="productModalBody"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
